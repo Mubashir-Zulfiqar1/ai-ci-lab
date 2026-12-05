@@ -8,9 +8,14 @@ P95_THRESHOLD = float(os.environ.get("PERF_P95_THRESHOLD", "0.10"))
 P99_THRESHOLD = float(os.environ.get("PERF_P99_THRESHOLD", "0.20"))
 MEMORY_THRESHOLD = float(os.environ.get("PERF_MEMORY_THRESHOLD", "0.15"))
 
-with open("perf/baseline.json") as f:
+# Baseline and current JSON files: from the command line when given
+# (as the CI workflow calls it), otherwise the default paths.
+baseline_path = sys.argv[1] if len(sys.argv) > 1 else "perf/baseline.json"
+current_path = sys.argv[2] if len(sys.argv) > 2 else "perf/current.json"
+
+with open(baseline_path) as f:
     baseline = json.load(f)
-with open("perf/current.json") as f:
+with open(current_path) as f:
     current = json.load(f)
 
 failed = []
