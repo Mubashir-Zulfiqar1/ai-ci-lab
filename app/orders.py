@@ -1,16 +1,21 @@
 def parse_orders(lines):
     """Turn lines like "1,pen,10,1.50" into a list of dicts
-    with keys id, item, qty, price (correct types)."""
+    with keys id, item, qty, price (correct types).
+    Optimised: int/float and list.append are bound to locals so the
+    loop avoids repeated global lookups."""
+    _int = int
+    _float = float
     orders = []
+    append = orders.append
     for line in lines:
         parts = line.split(",")
         if len(parts) < 4:
             raise ValueError("bad order line: %r" % line)
-        orders.append({
-            "id": int(parts[0]),
+        append({
+            "id": _int(parts[0]),
             "item": parts[1],
-            "qty": int(parts[2]),
-            "price": float(parts[3]),
+            "qty": _int(parts[2]),
+            "price": _float(parts[3]),
         })
     return orders
 
